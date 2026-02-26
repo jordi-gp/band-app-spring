@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bar Labea</title>
+    <link rel="stylesheet" href="styles/styles.css">
+</head>
+
+<body>
+	<div th:include="plantilla.html::cabecera"></div>
+    <nav th:include="plantilla.html::menu"></nav>
+    <main>
+        <section>
+            Bandas
+        </section>
+		<section>
+			<p th:each="b: ${bandList}" th:text="${b.name}"></p>
+		</section>
+    </main>
+
+    <footer th:include="plantilla.html::footer"></footer>
+</body>
+
+</html>

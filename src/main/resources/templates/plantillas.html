@@ -1,0 +1,344 @@
+<!--Header-->
+<div th:fragment="cabecera">
+	<header>
+        <div id="cabecera_izq">
+            <img src="imagenes/logo.png" height="96px" width="96px">
+        </div>
+
+        <div id="cabecera_cen">
+            <h1>Bar Labea</h1>
+            <h2>Tu taberna de casa</h2>
+        </div>
+
+        <div id="cabecera_der">
+            <img src="imagenes/facebook.png" height="48px" width="48px">
+            <img src="imagenes/instagram.png" height="48px" width="48px">
+        </div>
+    </header>
+</div>
+
+<!--Menú-->
+<nav th:fragment="menu">
+    <ul>
+        <li>
+            <a th:href="@{/MenuBandas}">Bandas</a>
+        </li>
+        <li>
+            <a th:href="@{/MenuDiscos}">Discos</a>
+        </li>
+        <li>
+            <a th:href="@{/MenuConciertos}">Conciertos</a>
+        </li>
+    </ul>
+</nav>
+
+<!--Tabla Bandas-->
+<table th:fragment="bandTable">
+	<thead>
+		<tr>
+			<th>Nombre</th>
+			<th>Género</th>
+			<th>Número de integrantes</th>
+			<th>País</th>
+			<th>Acciones</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr th:each="b: ${bandList}">
+			<td th:text="${b.name}"></td>
+			<td th:text="${b.genre.name}"></td>
+			<td th:text="${b.membersNum}"></td>
+			<td th:text="${b.country.name}"></td>
+			<td class="acciones"><a th:href="@{/FrmActualizarBanda(id=${b.id})}">Editar</a> | <a th:href="@{RemoveBand(id=${b.id})}">Eliminar</a></td>
+		</tr>
+	</tbody>
+</table>
+
+<!--Form Nueva Banda-->
+<div th:fragment="bForm">
+	<form th:action="@{/AddBand}" th:method="post" id="newBandForm" th:object="${b}">
+		<div>
+			<label for="bName">Nombre:</label>
+			<input type="text" th:field="*{name}" maxlength="90" placeholder="Nombre" required />
+		</div>
+		<div>
+			<label for="bGenre">Género:</label>
+			<select th:field="*{genre.id}" required>
+				<option th:each="g: ${genreList}" th:value="${g.id}" th:text="${g.name}"></option>
+			</select>
+			<input type="submit" value="Agregar género" th:formaction="@{/AddGenreFrm}">
+		</div>
+		<div>
+			<label for="bMembersNum">Número de miembros:</label>
+			<input type="number" th:field="*{membersNum}" min="0" required />
+		</div>
+		<div>
+			<label for="bCountry">País</label>
+			<select th:field="*{country.id}" required>
+				<option th:each="c: ${countryList}" th:value="${c.id}" th:text="${c.name}"></option>
+			</select>
+			<input type="submit" value="Agregar pais" th:formaction="@{/AddCountryFrm}">
+			<input type="text" name="origin" th:value="${origin}" />
+		</div>
+		<div id="inputButtons">
+			<input type="reset" id="reset" value="Vaciar Formulario" />
+			<input type="submit" id="send" value="Enviar" />
+		</div>
+	</form>
+</div>
+
+<!--Form Actualizar Banda-->
+<div th:fragment="bUpdateForm">
+	<form th:action="@{/UpdateBand}" th:method="post" id="newBandForm" th:object="${b}">
+		<input type="hidden" th:field="*{id}" th:value="${b.id}" readonly/>
+		<div>
+			<label for="bName">Nombre:</label>
+			<input type="text" th:field="*{name}" maxlength="90" placeholder="Nombre" required />
+		</div>
+		<div>
+			<label for="bGenre">Género:</label>
+			<select th:field="*{genre.id}" required>
+				<option th:each="g: ${genreList}" th:value="${g.id}" th:text="${g.name}"></option>
+			</select>
+			<input type="submit" value="Agregar género" th:formaction="@{/AddGenreFrm}">
+		</div>
+		<div>
+			<label for="bMembersNum">Número de miembros:</label>
+			<input type="number" th:field="*{membersNum}" min="0" required />
+		</div>
+		<div>
+			<label for="bCountry">País</label>
+			<select th:field="*{country.id}" required>
+				<option th:each="c: ${countryList}" th:value="${c.id}" th:text="${c.name}"></option>
+			</select>
+			<input type="submit" value="Agregar pais" th:formaction="@{/AddCountryFrm}">
+			<input type="text" name="origin" th:value="${origin}" />
+		</div>
+		<div id="inputButtons">
+			<input type="reset" id="reset" value="Vaciar Formulario" />
+			<input type="submit" id="send" value="Enviar" />
+		</div>
+	</form>
+</div>
+
+<!--Form Añadir País-->
+<div th:fragment="bNewCountryFrm">
+	<form th:action="@{/AddCountry}" th:method="post" id="newBandForm" th:object="${b}">
+		<input type="hidden" th:field="*{id}" th:value="${b.id}" readonly/>
+		<div>
+			<label for="bName">Nombre:</label>
+			<input type="text" th:field="*{name}" maxlength="90" placeholder="Nombre" required readonly/>
+		</div>
+		<div>
+			<label for="bGenre">Género:</label>
+			<input type="text" th:field="*{genre.id}" required readonly>
+		</div>
+		<div>
+			<label for="bMembersNum">Número de miembros:</label>
+			<input type="number" th:field="*{membersNum}" min="0" required readonly/>
+		</div>
+		<div>
+			<label for="bCountry">País</label>
+			<input type="text" name="cName" placeholder="Nuevo País" required>
+		</div>
+		<div id="inputButtons">
+			<input type="submit" id="send" value="Enviar" />
+		</div>
+		<input type="text" name="origin" th:value="${origin}" />
+	</form>
+</div>
+
+<!--Form Añadir Género-->
+<div th:fragment="bNewGenreFrm">
+	<form th:action="@{/AddGenre}" th:method="post" id="newBandForm" th:object="${b}">
+		<input type="hidden" th:field="*{id}" th:value="${b.id}" readonly/>
+		<div>
+			<label for="bName">Nombre:</label>
+			<input type="text" th:field="*{name}" maxlength="90" placeholder="Nombre" required readonly/>
+		</div>
+		<div>
+			<label for="bGenre">Género:</label>
+			<input type="text" name="gName" placeholder="Nuevo Género" required>
+		</div>
+		<div>
+			<label for="bMembersNum">Número de miembros:</label>
+			<input type="number" th:field="*{membersNum}" min="0" required readonly/>
+		</div>
+		<div>
+			<label for="bCountry">País</label>
+			<input type="text" th:field="*{country.id}" required readonly>
+		</div>
+		<input type="text" name="origin" th:value="${origin}" />
+		<div id="inputButtons">
+			<input type="submit" id="send" value="Enviar" />
+		</div>
+	</form>
+</div>
+
+<!--Tabla Discos-->
+<table th:fragment="discsTable">
+	<thead>
+		<tr>
+			<th>Nombre</th>
+			<th>Grupo</th>
+			<th>Número de canciones</th>
+			<th>Precio</th>
+			<th>Acciones</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr th:each="d: ${discList}">
+			<td th:text="${d.title}"></td>
+			<td th:text="${d.band.name}"></td>
+			<td th:text="${d.songsNum}"></td>
+			<td th:text="${d.price}"></td>
+			<td class="acciones"><a th:href="@{/FrmActualizarDisco(id=${d.id})}">Editar</a> | <a th:href="@{RemoveDisc(id=${d.id})}">Eliminar</a></td>
+		</tr>
+	</tbody>
+</table>
+
+<!--Form Nuevo Disco-->
+<div th:fragment="dForm">
+	<form th:action="@{/AddDisc}" th:method="post" id="newBandForm" th:object="${d}">
+		<div>
+			<label for="dTitle">Título:</label>
+			<input type="text" th:field="*{title}" maxlength="90" placeholder="Título" required />
+		</div>
+		<div>
+			<label for="dBand">Grupo:</label>
+			<select th:field="*{band.id}" required>
+				<option th:each="b: ${bandList}" th:value="${b.id}" th:text="${b.name}"></option>
+			</select>
+			<!--<input type="submit" value="Agregar género" th:formaction="@{/AddGenreFrm}">-->
+		</div>
+		<div>
+			<label for="dSongsNum">Número de canciones:</label>
+			<input type="number" th:field="*{songsNum}" min="0" required />
+		</div>
+		<div>
+			<label for="dPrice">Precio:</label>
+			<input type="number" th:field="*{price}" min="0" step="0.01" required />
+		</div>
+		<div id="inputButtons">
+			<input type="reset" id="reset" value="Vaciar Formulario" />
+			<input type="submit" id="send" value="Enviar" />
+		</div>
+	</form>
+</div>
+
+<!--Form Actualizar Disco-->
+<div th:fragment="dUpdateForm">
+	<form th:action="@{/UpdateDisc}" th:method="post" id="newBandForm" th:object="${d}">
+		<input type="hidden" th:field="*{id}" th:value="${d.id}" readonly/>
+		<div>
+			<label for="dTitle">Título:</label>
+			<input type="text" th:field="*{title}" maxlength="90" placeholder="Título" required />
+		</div>
+		<div>
+			<div>
+				<label for="dBand">Grupo:</label>
+				<select th:field="*{band.id}" required>
+					<option th:each="b: ${bandList}" th:value="${b.id}" th:text="${b.name}"></option>
+				</select>
+				<!--<input type="submit" value="Agregar género" th:formaction="@{/AddGenreFrm}">-->
+			</div>
+		</div>
+		<div>
+			<label for="dSongsNum">Número de canciones:</label>
+			<input type="number" th:field="*{songsNum}" min="0" required />
+		</div>
+		<div>
+			<label for="dPrice">Precio:</label>
+			<input type="number" th:field="*{price}" min="0" step="0.01" required />
+		</div>
+		<div id="inputButtons">
+			<input type="reset" id="reset" value="Vaciar Formulario" />
+			<input type="submit" id="send" value="Enviar" />
+		</div>
+	</form>
+</div>
+
+<!--Tabla Conciertos-->
+<table th:fragment="concertsTable">
+	<thead>
+		<tr>
+			<th>Precio</th>
+			<th>Grupo</th>
+			<th>País</th>
+			<th>Acciones</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr th:each="con: ${concertList}">
+			<td th:text="${con.price}"></td>
+			<td th:text="${con.band.name}"></td>
+			<td th:text="${con.country.name}"></td>
+			<td class="acciones"><a th:href="@{/FrmActualizarConcierto(id=${con.id})}">Editar</a> | <a th:href="@{RemoveDisc(id=${con.id})}">Eliminar</a></td>
+		</tr>
+	</tbody>
+</table>
+
+<!--Form Nuevo Concierto-->
+<div th:fragment="conForm">
+	<form th:action="@{/AddConcert}" th:method="post" id="newBandForm" th:object="${con}">
+		<div>
+			<label for="conPrice">Precio:</label>
+			<input type="number" th:field="*{price}" min="0" step="0.01" placeholder="Precio" required />
+		</div>
+		<div>
+			<label for="dBand">Grupo:</label>
+			<select th:field="*{band.id}" required>
+				<option th:each="b: ${bandList}" th:value="${b.id}" th:text="${b.name}"></option>
+			</select>
+			<!--<input type="submit" value="Agregar género" th:formaction="@{/AddGenreFrm}">-->
+		</div>
+		<div>
+			<label for="bCountry">País</label>
+			<select th:field="*{country.id}" required>
+				<option th:each="c: ${countryList}" th:value="${c.id}" th:text="${c.name}"></option>
+			</select>
+			<input type="submit" value="Agregar pais" th:formaction="@{/AddCountryFrm}">
+		</div>
+		<div id="inputButtons">
+			<input type="reset" id="reset" value="Vaciar Formulario" />
+			<input type="submit" id="send" value="Enviar" />
+		</div>
+	</form>
+</div>
+
+<!--Form Actualizar Concierto-->
+<div th:fragment="conUpdateForm">
+	<form th:action="@{/UpdateConcert}" th:method="post" id="newBandForm" th:object="${con}">
+		<input type="hidden" th:field="*{id}" th:value="${con.id}" readonly/>
+		<div>
+			<label for="conPrice">Precio:</label>
+			<input type="number" th:field="*{price}" min="0" step="0.01" placeholder="Precio" required />
+		</div>
+		<div>
+			<label for="dBand">Grupo:</label>
+			<select th:field="*{band.id}" required>
+				<option th:each="b: ${bandList}" th:value="${b.id}" th:text="${b.name}"></option>
+			</select>
+			<!--<input type="submit" value="Agregar género" th:formaction="@{/AddGenreFrm}">-->
+		</div>
+		<div>
+			<label for="bCountry">País</label>
+			<select th:field="*{country.id}" required>
+				<option th:each="c: ${countryList}" th:value="${c.id}" th:text="${c.name}"></option>
+			</select>
+			<input type="submit" value="Agregar pais" th:formaction="@{/AddCountryFrm}">
+		</div>
+		<div id="inputButtons">
+			<input type="reset" id="reset" value="Vaciar Formulario" />
+			<input type="submit" id="send" value="Enviar" />
+		</div>
+	</form>
+</div>
+
+<!--Footer-->
+<footer th:fragment="footer">
+    el pie de la pagina
+
+    <a href="">hola</a>
+    <a href="">adios</a>
+</footer>
